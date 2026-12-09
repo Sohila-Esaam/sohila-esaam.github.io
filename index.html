@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
       <div class="btns"><a class="btn p" id="cta" href="mailto:sohilaesaam60@gmail.com"></a><a class="btn" id="cv" href="Sohila_Essam_CV.pdf" download></a><a class="btn" href="https://github.com/Sohila-Esaam">GitHub</a></div>
     </div>
     <div class="demo" aria-label="Demo">
-      <header><b id="dt"></b><span class="chip" id="dr"></span></header>
+      <header><b id="dt"></b></header>
       <div role="tablist" id="tabs"></div>
       <div role="tabpanel" id="panel"></div>
       <small id="dn"></small>
@@ -116,8 +116,8 @@ const T={
 en:{dir:"ltr",lang:"en",lb:"العربية",th:["Dark","Light"],name:"Sohila Essam",role:"Angular Front-End Developer",
 tag:"I build multi-role portals and bilingual (Arabic / English) web apps with Angular. Three years of experience, open to roles in Egypt or remote.",cta:"Email me",live:"View live project",cv:"Download CV",
 nav:[["projects","Projects"],["experience","Experience"],["skills","Skills"],["contact","Contact"]],
-dt:"One app, three views",dn:"Illustrative demo based on my work on IQRA’s portals. Not real data.",
-roles:{staff:["Staff",["Manage teachers and schedules","Track outstanding invoices","Pause or cancel lessons"]],teacher:["Teacher",["Set mentor availability","See today’s lessons","Book a meeting in Google Calendar"]],client:["Client",["See upcoming lessons","Request a pause or cancellation","Check invoices"]]},
+dt:"What I built for IQRA",dn:"A summary of the features I built on IQRA’s platform.",
+roles:{lessons:["Lessons",["Lesson scheduling","Pausing and cancellation","Administrative workflows"]],mentors:["Mentors",["Mentor availability management","Meeting booking with Google Calendar"]],admin:["Management",["Teacher and staff management","Task management","Outstanding invoice tracking"]]},
 h:{about:"About",proj:"Projects",exp:"Experience",sk:"Skills",edu:"Education",ct:"Contact"},
 about:"I build web apps with Angular, TypeScript, RxJS and NgRx. I currently work on enterprise education software for a U.S.-based company, and I care about reusable components, clear architecture and performance. I’ve also built interfaces that work properly in both Arabic (RTL) and English (LTR).",
 et:"B.Sc. Computer Science, Menoufia University",ed:"Faculty of Computers and Information. Graduation project: a mental health platform built with Angular (Excellent grade).",foot:"© 2026 Sohila Essam",
@@ -137,8 +137,8 @@ sk:[["Core","Angular, TypeScript, RxJS, NgRx, Signals"],["UI","Angular Material,
 ar:{dir:"rtl",lang:"ar",lb:"English",th:["داكن","فاتح"],name:"سهيلة عصام",role:"مطورة واجهات أمامية بـ Angular",
 tag:"ببني Portals متعددة الأدوار وتطبيقات ويب بالعربي والإنجليزي باستخدام Angular. 3 سنين خبرة، ومتاحة لفرص في مصر أو عن بعد.",cta:"راسليني",live:"عرض المشروع",cv:"تحميل الـ CV",
 nav:[["projects","المشاريع"],["experience","الخبرة"],["skills","المهارات"],["contact","التواصل"]],
-dt:"تطبيق واحد، ثلاث واجهات",dn:"مثال توضيحي مبني على شغلي في بوابات IQRA. مش بيانات حقيقية.",
-roles:{staff:["الإدارة",["إدارة المدرسين والجداول","متابعة الفواتير المستحقة","إيقاف الدروس أو إلغاؤها"]],teacher:["المدرس",["تحديد أوقات التوفر","متابعة دروس اليوم","حجز اجتماع في Google Calendar"]],client:["العميل",["متابعة الدروس القادمة","طلب إيقاف أو إلغاء","مراجعة الفواتير"]]},
+dt:"اللي بنيته في IQRA",dn:"ملخص للمميزات اللي نفذتها في منصة IQRA.",
+roles:{lessons:["الدروس",["جدولة الدروس","إيقاف الدروس وإلغاؤها","سير العمل الإداري"]],mentors:["المرشدون",["إدارة أوقات توفر المرشدين","حجز الاجتماعات عبر Google Calendar"]],admin:["الإدارة",["إدارة المدرسين والموظفين","إدارة المهام","متابعة الفواتير المستحقة"]]},
 h:{about:"نبذة",proj:"المشاريع",exp:"الخبرة",sk:"المهارات",edu:"التعليم",ct:"التواصل"},
 about:"بعمل تطبيقات ويب بـ Angular وTypeScript وRxJS وNgRx. بشتغل حاليًا على نظام إدارة تعليمي لشركة أمريكية، وبهتم بالـ Components القابلة لإعادة الاستخدام ووضوح المعمارية والأداء. وبنيت كمان واجهات بتشتغل صح بالعربي (RTL) والإنجليزي (LTR).",
 et:"بكالوريوس علوم الحاسب، جامعة المنوفية",ed:"كلية الحاسبات والمعلومات. مشروع التخرج: منصة للصحة النفسية بـ Angular (تقدير ممتاز).",foot:"© 2026 سهيلة عصام",
@@ -158,14 +158,14 @@ sk:[["الأساسيات","Angular, TypeScript, RxJS, NgRx, Signals"],["الوا
 };
 const LINKS={"IQRA Network":"https://staff.iqranetwork.com/","Modeer":"http://odoo.modeergate.com:8080/","LMS":"https://lms-main.pearogram.com/","Exception":"https://exception-front.pearogram.com/","OISEgypt":"https://oisegypt.com/home","ZoomPress":"https://www.zoom-press.com/home","E-commerce":"https://sohila-esaam.github.io/E-Commerce-app/"};
 const $=i=>document.getElementById(i);
-let L="en",role="staff";
+let L="en",role="lessons";
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
 function themeBtn(){$("theme").textContent=T[L].th[isDark()?1:0]}
 function demo(){
   const t=T[L];
   $("tabs").innerHTML=Object.keys(t.roles).map(k=>'<button role="tab" type="button" data-r="'+k+'" aria-selected="'+(k===role)+'">'+t.roles[k][0]+"</button>").join("");
   $("panel").innerHTML=t.roles[role][1].map(x=>'<div class="item"><i></i><span>'+x+"</span></div>").join("");
-  $("dr").textContent='role="'+role+'"';
+  
 }
 function render(){
   const t=T[L],r=document.documentElement;
