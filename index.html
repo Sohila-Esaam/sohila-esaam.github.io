@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sohila Essam – Angular Front-End Developer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F7F6FB;--surface:#FFFFFF;--ink:#181633;--muted:#5A5878;--accent:#5B3DF5;--accent-ink:#FFFFFF;--mint:#0E9F83;--line:#DEDCEE;
+  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100F22;--surface:#1A1838;--ink:#F1F0FF;--muted:#A9A6CF;--accent:#9C8CFF;--accent-ink:#100F22;--mint:#3DDBB5;--line:#2D2A5C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#100F22;--surface:#1A1838;--ink:#F1F0FF;--muted:#A9A6CF;--accent:#9C8CFF;--accent-ink:#100F22;--mint:#3DDBB5;--line:#2D2A5C;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 "IBM Plex Sans Arabic","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.01em}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:0;line-height:1.35;font-weight:600}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,2.5rem)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-block:1.1rem}
+.bar nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--muted);font-weight:500}
+.bar nav a:hover{color:var(--ink)}
+.tools{display:flex;align-items:center;gap:.6rem}
+.chip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;color:var(--muted);direction:ltr;border:1px dashed var(--line);padding:.15rem .5rem;border-radius:6px}
+.tb{font:inherit;font-weight:600;cursor:pointer;background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:.35rem .9rem;border-radius:999px;min-height:40px}
+.tb.l{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.hero{display:grid;gap:2.5rem 3rem;align-items:center;padding-block:clamp(2.5rem,8vw,5.5rem)}
+@media (min-width:900px){.hero{grid-template-columns:1.15fr 1fr}}
+.hero h1{font-size:clamp(2.8rem,9vw,5.6rem);font-weight:700}
+.role{margin:1.1rem 0 0;font-size:clamp(1.1rem,2.4vw,1.4rem);font-weight:500;color:var(--accent)}
+.tag{max-width:34rem;margin:.9rem 0 0;color:var(--muted);font-size:1.12rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:.7rem 1.4rem;border-radius:999px;border:2px solid var(--accent);min-height:44px}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.demo header{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+.demo header b{font-family:"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;font-size:1rem}
+[role="tablist"]{display:flex;gap:.35rem;padding:.7rem 1rem 0}
+[role="tab"]{font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;padding:.4rem .7rem;min-height:40px}
+[role="tab"][aria-selected="true"]{color:var(--ink);border-bottom-color:var(--mint)}
+[role="tabpanel"]{padding:.5rem 1rem 1rem}
+.item{display:flex;align-items:center;gap:.75rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item i{width:.6rem;height:.6rem;border-radius:50%;background:var(--mint);flex:none}
+.demo small{display:block;padding:.6rem 1rem;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
+section{border-top:1px solid var(--line);padding-block:clamp(2.2rem,5vw,3.4rem);display:grid;gap:1.25rem 3rem;grid-template-columns:1fr;scroll-margin-top:1rem}
+@media (min-width:800px){section{grid-template-columns:200px 1fr}}
+section>h2{font-size:1.5rem}
+details{border-top:1px solid var(--line)}
+details:first-child{border-top:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:1rem 0;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:1.25rem}
+summary span{color:var(--muted);font-size:.92rem}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--accent);flex:none}
+details[open] summary::after{content:"–"}
+.pb{padding:0 0 1.3rem}
+.pb p{margin:0 0 .6rem;max-width:62ch}
+.pb ul{margin:.2rem 0 .8rem;padding-inline-start:1.2rem;color:var(--muted);max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.tags li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.05rem .6rem;font-size:.86rem}
+.live{display:inline-block;margin-top:.9rem;font-weight:600;color:var(--accent)}
+.tl{border-inline-start:2px solid var(--accent);padding-inline-start:1.25rem}
+.tl>div{padding-bottom:1.5rem}
+.tl>div:last-child{padding-bottom:0}
+.tl h3{font-size:1.15rem;margin:.1rem 0 .3rem}
+.tl p{margin:0;color:var(--muted);max-width:62ch}
+.meta{color:var(--muted);font-size:.92rem}
+.sk>div>div{padding:.6rem 0;border-top:1px solid var(--line);display:grid;gap:.2rem 1.5rem}
+@media (min-width:600px){.sk>div>div{grid-template-columns:150px 1fr}}
+.sk>div>div:first-child{border-top:0}
+.sk h3{font-size:1rem;color:var(--muted);font-family:inherit;font-weight:600}
+.sk p{margin:0}
+.big{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(1.4rem,4.5vw,2.4rem);text-decoration:none;color:var(--accent);word-break:break-all;line-height:1.2}
+.links{display:flex;gap:1.5rem;margin-top:1rem;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <nav id="nav"></nav>
+    <div class="tools"><button class="tb" id="theme" type="button"></button><button class="tb l" id="lang" type="button"></button></div>
+  </div>
+  <header class="hero">
+    <div>
+      <h1 id="name"></h1>
+      <p class="role" id="role"></p>
+      <p class="tag" id="tag"></p>
+      <div class="btns"><a class="btn p" id="cta" href="mailto:sohilaesaam60@gmail.com"></a><a class="btn" id="cv" href="Sohila_Essam_CV.pdf" download></a><a class="btn" href="https://github.com/Sohila-Esaam">GitHub</a></div>
+    </div>
+    <div class="demo" aria-label="Demo">
+      <header><b id="dt"></b><span class="chip" id="dr"></span></header>
+      <div role="tablist" id="tabs"></div>
+      <div role="tabpanel" id="panel"></div>
+      <small id="dn"></small>
+    </div>
+  </header>
+  <main>
+    <section id="about"><h2 id="h-about"></h2><p id="about-t" style="margin:0;max-width:62ch"></p></section>
+    <section id="projects"><h2 id="h-proj"></h2><div id="proj"></div></section>
+    <section id="experience"><h2 id="h-exp"></h2><div class="tl" id="exp"></div></section>
+    <section id="skills" class="sk"><h2 id="h-sk"></h2><div id="sk"></div></section>
+    <section><h2 id="h-edu"></h2><div><span class="meta">2019 – 2023</span><h3 id="et" style="font-size:1.15rem;margin:.1rem 0 .3rem"></h3><p id="ed" style="margin:0;color:var(--muted);max-width:62ch"></p></div></section>
+    <section id="contact"><h2 id="h-ct"></h2><div><a class="big" href="mailto:sohilaesaam60@gmail.com">sohilaesaam60@gmail.com</a><div class="links"><a href="tel:+201013931360" dir="ltr">+20 101 393 1360</a><a href="https://linkedin.com/in/sohila-essam-9024a8288/">LinkedIn</a><a href="https://github.com/Sohila-Esaam">GitHub</a></div></div></section>
+  </main>
+  <footer id="foot"></footer>
+</div>
+<script>
+const T={
+en:{dir:"ltr",lang:"en",lb:"العربية",th:["Dark","Light"],name:"Sohila Essam",role:"Angular Front-End Developer",
+tag:"I build multi-role portals and bilingual (Arabic / English) web apps with Angular. Three years of experience, open to roles in Egypt or remote.",cta:"Email me",live:"View live project",cv:"Download CV",
+nav:[["projects","Projects"],["experience","Experience"],["skills","Skills"],["contact","Contact"]],
+dt:"One app, three views",dn:"Illustrative demo based on my work on IQRA’s portals. Not real data.",
+roles:{staff:["Staff",["Manage teachers and schedules","Track outstanding invoices","Pause or cancel lessons"]],teacher:["Teacher",["Set mentor availability","See today’s lessons","Book a meeting in Google Calendar"]],client:["Client",["See upcoming lessons","Request a pause or cancellation","Check invoices"]]},
+h:{about:"About",proj:"Projects",exp:"Experience",sk:"Skills",edu:"Education",ct:"Contact"},
+about:"I build web apps with Angular, TypeScript, RxJS and NgRx. I currently work on enterprise education software for a U.S.-based company, and I care about reusable components, clear architecture and performance. I’ve also built interfaces that work properly in both Arabic (RTL) and English (LTR).",
+et:"B.Sc. Computer Science, Menoufia University",ed:"Faculty of Computers and Information. Graduation project: a mental health platform built with Angular (Excellent grade).",foot:"© 2026 Sohila Essam",
+proj:[
+["Modeer","Logistics portal for a Saudi shipping company","Angular · REST · Odoo",["Separate flows for customer and company users","Integrated backend APIs and Odoo-based services","Responsive across desktop and mobile"]],
+["ZoomPress","Multilingual book and event platform","Angular · SSR · i18n",["Separate admin and user portals","Reusable UI components and authentication flows","Server-side rendering and lazy loading for performance"]],
+["IQRA Network","Education management platform","Angular · Firebase · Google Calendar",["Staff, Teacher and Client portals","Lesson scheduling, pausing and cancellation","Mentor availability and meeting booking with Google Calendar","Task management and outstanding invoices with Firestore"]],
+["LMS","Student learning platform","Angular · REST",["Exams, assignments and grading","Attendance and scheduling","Exam and assignment data loaded from REST APIs"]],
+["E-commerce","Online store with payments","Angular · Stripe",["Product browsing and cart management","Secure checkout with Stripe","Responsive interface"]],
+["Exception","Ordering site for a pastry shop","Angular · Clean Architecture",["Delivery or in-store pickup ordering","Built with Clean Architecture and dependency injection"]],
+["OISEgypt","Company website for fire extinguishers","Angular · Admin panel",["Detailed product pages","Admin panel to edit the displayed content"]]],
+exp:[["Oct 2026 – Present","Angular Front-End Developer, IQRA Network","U.S.-based company. Dashboards for Staff and Teacher portals, lesson workflows, Google Calendar booking, and task and invoice management."],
+["Jul 2024 – Sep 2026","Angular Front-End Developer, Pearogram","Built and maintained 5+ Angular apps and a library of reusable components. Worked with back-end developers on REST APIs and improved load time with lazy loading."],
+["Mar 2024 – Jul 2024","Angular Front-End Trainee, Route Academy","Intensive Angular training: responsive single-page apps with Angular, TypeScript, HTML, SCSS and Bootstrap, plus routing, reactive forms, API integration, RxJS and Git."],
+["Nov 2023 – Mar 2024","Full Stack .NET Trainee, Information Technology Institute (ITI)","Full Stack .NET training: ASP.NET Core, C#, SQL Server and Entity Framework, building and consuming REST APIs, with Angular fundamentals."]],
+sk:[["Core","Angular, TypeScript, RxJS, NgRx, Signals"],["UI","Angular Material, PrimeNG, Tailwind CSS, SCSS, Bootstrap"],["Architecture","Lazy loading, Guards, Interceptors, JWT, SSR"],["Tools","Git, Firebase, REST, GraphQL, Chrome DevTools"]]},
+ar:{dir:"rtl",lang:"ar",lb:"English",th:["داكن","فاتح"],name:"سهيلة عصام",role:"مطورة واجهات أمامية بـ Angular",
+tag:"ببني Portals متعددة الأدوار وتطبيقات ويب بالعربي والإنجليزي باستخدام Angular. 3 سنين خبرة، ومتاحة لفرص في مصر أو عن بعد.",cta:"راسليني",live:"عرض المشروع",cv:"تحميل الـ CV",
+nav:[["projects","المشاريع"],["experience","الخبرة"],["skills","المهارات"],["contact","التواصل"]],
+dt:"تطبيق واحد، ثلاث واجهات",dn:"مثال توضيحي مبني على شغلي في بوابات IQRA. مش بيانات حقيقية.",
+roles:{staff:["الإدارة",["إدارة المدرسين والجداول","متابعة الفواتير المستحقة","إيقاف الدروس أو إلغاؤها"]],teacher:["المدرس",["تحديد أوقات التوفر","متابعة دروس اليوم","حجز اجتماع في Google Calendar"]],client:["العميل",["متابعة الدروس القادمة","طلب إيقاف أو إلغاء","مراجعة الفواتير"]]},
+h:{about:"نبذة",proj:"المشاريع",exp:"الخبرة",sk:"المهارات",edu:"التعليم",ct:"التواصل"},
+about:"بعمل تطبيقات ويب بـ Angular وTypeScript وRxJS وNgRx. بشتغل حاليًا على نظام إدارة تعليمي لشركة أمريكية، وبهتم بالـ Components القابلة لإعادة الاستخدام ووضوح المعمارية والأداء. وبنيت كمان واجهات بتشتغل صح بالعربي (RTL) والإنجليزي (LTR).",
+et:"بكالوريوس علوم الحاسب، جامعة المنوفية",ed:"كلية الحاسبات والمعلومات. مشروع التخرج: منصة للصحة النفسية بـ Angular (تقدير ممتاز).",foot:"© 2026 سهيلة عصام",
+proj:[
+["Modeer","Portal شحن لشركة شحن سعودية","Angular · REST · Odoo",["مسارات منفصلة لمستخدمي العملاء والشركة","تكامل مع APIs وخدمات مبنية على Odoo","متجاوب مع الكمبيوتر والموبايل"]],
+["ZoomPress","منصة متعددة اللغات للكتب والفعاليات","Angular · SSR · i18n",["لوحة إدارة وبوابة مستخدمين منفصلتين","Components قابلة لإعادة الاستخدام وتدفقات تسجيل دخول","SSR وLazy loading لتحسين الأداء"]],
+["IQRA Network","منصة إدارة تعليمية","Angular · Firebase · Google Calendar",["بوابات للإدارة والمدرسين والعملاء","جدولة الدروس وإيقافها وإلغاؤها","أوقات توفر المرشدين وحجز الاجتماعات عبر Google Calendar","إدارة المهام والفواتير المستحقة بـ Firestore"]],
+["LMS","منصة تعليمية للطلاب","Angular · REST",["الامتحانات والواجبات والدرجات","الحضور والجداول","تحميل بيانات الامتحانات والواجبات من REST APIs"]],
+["E-commerce","متجر إلكتروني بالدفع","Angular · Stripe",["تصفح المنتجات وإدارة السلة","دفع آمن عبر Stripe","واجهة متجاوبة"]],
+["Exception","موقع طلبات لمحل حلويات","Angular · Clean Architecture",["طلب بالتوصيل أو الاستلام من المحل","مبني بـ Clean Architecture وDependency Injection"]],
+["OISEgypt","موقع شركة طفايات حريق","Angular · Admin panel",["صفحات تفصيلية للمنتجات","لوحة إدارة لتعديل المحتوى المعروض"]]],
+exp:[["أكتوبر 2026 – الآن","مطورة Angular، IQRA Network","شركة أمريكية. Dashboards لبوابات الإدارة والمدرسين، وسير عمل الدروس، وحجز المواعيد عبر Google Calendar، وإدارة المهام والفواتير."],
+["يوليو 2024 – سبتمبر 2026","مطورة Angular، Pearogram","بنيت وصيانت أكتر من 5 تطبيقات Angular ومكتبة Components قابلة لإعادة الاستخدام، وتعاونت مع فريق الـ back-end في REST APIs، وحسّنت وقت التحميل بـ Lazy loading."],
+["مارس 2024 – يوليو 2024","متدربة Angular، Route Academy","تدريب مكثف على Angular: تطبيقات متجاوبة بـ Angular وTypeScript وHTML وSCSS وBootstrap، مع الـ Routing والـ Reactive Forms والتكامل مع الـ APIs وRxJS وGit."],
+["نوفمبر 2023 – مارس 2024","متدربة Full Stack .NET، ITI","تدريب Full Stack .NET: ASP.NET Core وC# وSQL Server وEntity Framework، بناء REST APIs والتعامل معها، مع أساسيات Angular."]],
+sk:[["الأساسيات","Angular, TypeScript, RxJS, NgRx, Signals"],["الواجهات","Angular Material, PrimeNG, Tailwind CSS, SCSS, Bootstrap"],["المعمارية","Lazy loading, Guards, Interceptors, JWT, SSR"],["الأدوات","Git, Firebase, REST, GraphQL, Chrome DevTools"]]}
+};
+const LINKS={"IQRA Network":"https://staff.iqranetwork.com/","Modeer":"http://odoo.modeergate.com:8080/","LMS":"https://lms-main.pearogram.com/","Exception":"https://exception-front.pearogram.com/","OISEgypt":"https://oisegypt.com/home","ZoomPress":"https://www.zoom-press.com/home","E-commerce":"https://sohila-esaam.github.io/E-Commerce-app/"};
+const $=i=>document.getElementById(i);
+let L="en",role="staff";
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
+function themeBtn(){$("theme").textContent=T[L].th[isDark()?1:0]}
+function demo(){
+  const t=T[L];
+  $("tabs").innerHTML=Object.keys(t.roles).map(k=>'<button role="tab" type="button" data-r="'+k+'" aria-selected="'+(k===role)+'">'+t.roles[k][0]+"</button>").join("");
+  $("panel").innerHTML=t.roles[role][1].map(x=>'<div class="item"><i></i><span>'+x+"</span></div>").join("");
+  $("dr").textContent='role="'+role+'"';
+}
+function render(){
+  const t=T[L],r=document.documentElement;
+  const open=[...document.querySelectorAll("#proj details")].map(d=>d.open);
+  r.lang=t.lang;r.dir=t.dir;
+  
+  $("lang").textContent=t.lb;
+  $("lang").setAttribute("aria-label",L==="en"?"التبديل إلى العربية":"Switch to English");
+  ["name","role","tag","cta","cv","dt","dn","et","ed","foot"].forEach(k=>$(k).textContent=t[k]);
+  $("about-t").textContent=t.about;
+  [["about","about"],["proj","proj"],["exp","exp"],["sk","sk"],["edu","edu"],["ct","ct"]].forEach(a=>$("h-"+a[0]).textContent=t.h[a[1]]);
+  $("nav").innerHTML=t.nav.map(n=>'<a href="#'+n[0]+'">'+n[1]+"</a>").join("");
+  $("proj").innerHTML=t.proj.map((p,i)=>"<details"+(open[i]?" open":"")+"><summary><h3>"+p[0]+"</h3><span>"+p[1]+'</span></summary><div class="pb"><ul>'+p[3].map(b=>"<li>"+b+"</li>").join("")+'</ul><ul class="tags">'+p[2].split(" · ").map(x=>"<li>"+x+"</li>").join("")+"</ul>"+(LINKS[p[0]]?'<a class="live" href="'+LINKS[p[0]]+'" target="_blank" rel="noopener noreferrer">'+t.live+"</a>":"")+"</div></details>").join("");
+  $("exp").innerHTML=t.exp.map(e=>'<div><span class="meta">'+e[0]+"</span><h3>"+e[1]+"</h3><p>"+e[2]+"</p></div>").join("");
+  $("sk").innerHTML=t.sk.map(s=>"<div><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div>").join("");
+  document.title=t.name+" – "+t.role;
+  demo();themeBtn();
+}
+$("lang").onclick=()=>{L=L==="en"?"ar":"en";render()};
+$("theme").onclick=()=>{document.documentElement.dataset.theme=isDark()?"light":"dark";themeBtn()};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){role=b.dataset.r;demo();$("tabs").querySelector('[aria-selected="true"]').focus()}});
+render();
+</script>
+</body>
+</html>
